@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockFlow — Panel de Inventario y Pedidos Multi-Sucursal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="canvas-bg">
+      <div class="app-window">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <div class="brand">
+              <div class="brand-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 17L8.5 7L12 13L15.5 7L20 17" stroke="url(#sf-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="sf-grad" x1="4" y1="7" x2="20" y2="17" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38BDF8"/>
+                      <stop offset="0.5" stop-color="#F59E0B"/>
+                      <stop offset="1" stop-color="#EC4899"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <span class="brand-name">StockFlow</span>
+            </div>
+            <button class="profile-chip" title="Pablo León · ADMIN" aria-label="Perfil">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="nav-scroll">
+            <div class="nav-group-label">General</div>
+            <nav class="nav" id="sidebar-nav">
+              <button class="nav-item active" data-view="dashboard">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/>
+                  </svg>
+                  <span>Resumen</span>
+                </span>
+              </button>
+
+              <button class="nav-item" data-view="inventory">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                  </svg>
+                  <span>Inventario</span>
+                </span>
+                <span class="nav-pill nav-pill-mint" id="nav-low-pill">OK</span>
+              </button>
+
+              <button class="nav-item" data-view="orders">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                  </svg>
+                  <span>Pedidos</span>
+                </span>
+                <span class="nav-pill nav-pill-sky" id="nav-orders-pill">2</span>
+              </button>
+
+              <button class="nav-item" data-view="products">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                  </svg>
+                  <span>Productos</span>
+                </span>
+                <span class="nav-pill nav-pill-sky" id="nav-products-pill">4</span>
+              </button>
+
+              <button class="nav-item" data-view="branches">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l7-4 7 4v14"/>
+                    <path d="M9 21v-6h6v6"/>
+                  </svg>
+                  <span>Sucursales</span>
+                </span>
+              </button>
+
+              <button class="nav-item" data-view="movements">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                  </svg>
+                  <span>Auditoría</span>
+                </span>
+              </button>
+            </nav>
+
+            <div class="nav-group-label nav-group-spaced">Soporte</div>
+            <div class="nav">
+              <a href="/docs" target="_blank" rel="noopener" class="nav-item nav-anchor">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                  </svg>
+                  <span>Documentación API</span>
+                </span>
+              </a>
+              <a href="https://github.com/pabloleonp/stockflow-api" target="_blank" rel="noopener" class="nav-item nav-anchor">
+                <span class="nav-left">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                  <span>Repositorio GitHub</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="sidebar-bottom">
+            <div class="user-mini">
+              <div class="user-mini-name">Pablo León</div>
+              <div class="user-mini-role">ADMIN</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT WORKSPACE -->
+        <div class="workspace">
+          <header class="topbar">
+            <div class="stepper" id="top-stepper">
+              <button class="step-item active" data-view="dashboard">
+                <span class="step-num">1</span> Resumen
+              </button>
+              <button class="step-item" data-view="inventory">
+                <span class="step-num">2</span> Inventario
+              </button>
+              <button class="step-item" data-view="orders">
+                <span class="step-num">3</span> Pedidos
+              </button>
+              <button class="step-item" data-view="products">
+                <span class="step-num">4</span> Productos
+              </button>
+              <button class="step-item" data-view="branches">
+                <span class="step-num">5</span> Sucursales
+              </button>
+            </div>
+
+            <div class="topbar-actions">
+              <button class="btn btn-outline" id="btn-open-transfer">⇄ Transferir</button>
+              <button class="btn btn-sky" id="btn-open-order">+ Nuevo pedido</button>
+            </div>
+          </header>
+
+          <main class="content">
+            <!-- INTRO HEADER CARD (like Plans & Pricing banner) -->
+            <div class="intro-card">
+              <div>
+                <div class="intro-title-row">
+                  <h1 class="page-title" id="page-title">Resumen Operativo</h1>
+                  <span class="status-pill" id="connection-pill">Verificando API...</span>
+                </div>
+                <p class="page-subtitle" id="page-subtitle">
+                  Control centralizado de stock por sucursal, transferencias atómicas y pedidos respaldados por PostgreSQL + Prisma.
+                </p>
+              </div>
+            </div>
+
+            <div id="toast-container" class="toast-container"></div>
+
+            <!-- VIEW: DASHBOARD -->
+            <section class="view active" id="view-dashboard">
+              <div class="kpi-grid" id="kpi-grid"></div>
+
+              <div class="split-grid">
+                <div class="card">
+                  <div class="card-header">
+                    <h2>Stock por Sucursal</h2>
+                    <span class="badge badge-neutral" id="dash-stock-count">0 registros</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Sucursal</th>
+                          <th>Producto</th>
+                          <th>Stock</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash-inventory-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header">
+                    <h2>Últimos Movimientos</h2>
+                    <button class="btn-link" data-jump="movements">Ver todo →</button>
+                  </div>
+                  <div class="activity-list" id="dash-movements-list"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- VIEW: INVENTORY -->
+            <section class="view" id="view-inventory">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Inventario Multi-Sucursal</h2>
+                  <div class="toolbar">
+                    <select id="filter-inv-branch" class="input">
+                      <option value="">Todas las sucursales</option>
+                    </select>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="filter-inv-low" /> Solo bajo stock
+                    </label>
+                    <button class="btn btn-sky" id="btn-open-adjust">+ Ajustar stock</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Sucursal</th>
+                        <th>SKU</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Cantidad</th>
+                        <th>Mínimo</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="inventory-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- VIEW: ORDERS -->
+            <section class="view" id="view-orders">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Pedidos</h2>
+                  <button class="btn btn-sky" id="btn-open-order-2">+ Crear pedido</button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>N° Pedido</th>
+                        <th>Sucursal</th>
+                        <th>Cliente</th>
+                        <th>Ítems</th>
+                        <th>Total (CLP)</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- VIEW: PRODUCTS -->
+            <section class="view" id="view-products">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Catálogo de Productos</h2>
+                  <div class="toolbar">
+                    <input
+                      type="search"
+                      id="filter-prod-search"
+                      class="input"
+                      placeholder="Buscar por nombre o SKU..."
+                    />
+                    <button class="btn btn-sky" id="btn-open-product">+ Nuevo producto</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>SKU</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio unitario</th>
+                        <th>Stock mínimo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="products-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- VIEW: BRANCHES -->
+            <section class="view" id="view-branches">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Red de Sucursales</h2>
+                  <button class="btn btn-sky" id="btn-open-branch">+ Nueva sucursal</button>
+                </div>
+                <div class="branch-grid" id="branches-grid"></div>
+              </div>
+            </section>
+
+            <!-- VIEW: MOVEMENTS -->
+            <section class="view" id="view-movements">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Bitácora Inmutable de Movimientos</h2>
+                  <span class="badge badge-neutral">StockMovement Audit Log</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Sucursal</th>
+                        <th>Producto</th>
+                        <th>Cambio</th>
+                        <th>Antes → Después</th>
+                        <th>Motivo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="movements-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL BACKDROP -->
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="modal-title">Acción</h3>
+          <button class="icon-btn" id="modal-close" aria-label="Cerrar">✕</button>
+        </div>
+        <form id="modal-form" class="modal-body"></form>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
